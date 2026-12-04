@@ -15,7 +15,7 @@ const envelope = $("envelope");
 const letterButton = $("letterButton");
 
 const music = $("music");
-
+const musicButton = $("musicButton");
 
 const celebrateButton = $("celebrateButton");
 
@@ -95,60 +95,37 @@ letterButton.addEventListener("click", () => {
 // MUSIC
 // ============================
 
+let playing = false;
 
-// ============================
-// BACKGROUND MUSIC - AUTO PLAY
-// ============================
-
-let musicStarted = false;
-
-music.volume = 0.5;
-music.loop = true;
-
-// Coba putar musik ketika website dibuka
-window.addEventListener("load", () => {
-
-  music.play()
-    .then(() => {
-      musicStarted = true;
-      console.log("Background music started ♡");
-    })
-    .catch(() => {
-      console.log("Waiting for user interaction...");
-    });
-
-});
-
-// Jika autoplay diblokir browser,
-// musik akan mulai setelah pengunjung berinteraksi.
-async function startMusic() {
-
-  if (musicStarted) return;
+musicButton.addEventListener("click", async () => {
 
   try {
 
-    await music.play();
+    if (!playing) {
 
-    musicStarted = true;
+      await music.play();
 
-    console.log("Background music started ♡");
+      playing = true;
+      musicButton.textContent = "♫";
+      musicButton.style.animation = "heartbeat 1s infinite";
 
-    document.removeEventListener("click", startMusic);
-    document.removeEventListener("touchstart", startMusic);
-    document.removeEventListener("keydown", startMusic);
+    } else {
+
+      music.pause();
+
+      playing = false;
+      musicButton.textContent = "♪";
+      musicButton.style.animation = "none";
+
+    }
 
   } catch (error) {
 
-    console.log("Music playback waiting...");
+    console.log("Audio error:", error);
 
   }
 
-}
-
-document.addEventListener("click", startMusic);
-document.addEventListener("touchstart", startMusic);
-document.addEventListener("keydown", startMusic);
-
+});
 
 // ============================
 // CANVAS
